@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services - GeoChart Surveys</title>
+        <link rel="icon" href="assets/geologo.png" type="image/x-icon">
+
+    <style>
+        :root {
+            --primary-blue: #1a365d;
+            --accent-gold: #d4af37;
+            --light-blue: #2c5282;
+            --dark-gray: #2d3748;
+            --light-gray: #f7fafc;
+            --white: #ffffff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            color: var(--dark-gray);
+            line-height: 1.6;
+            background-color: var(--white);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: var(--primary-blue);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            color: var(--white);
+            font-size: 1.8rem;
+            font-weight: 700;
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--accent-gold);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 2rem;
+        }
+        
+        nav ul li a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--accent-gold);
+        }
+        
+        .mobile-menu {
+            display: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(rgba(26, 54, 93, 0.85), rgba(26, 54, 93, 0.9)), 
+                        url('https://images.unsplash.com/photo-1611348524140-53c9a25263d6?w=1920&q=80') no-repeat center center/cover;
+            color: var(--white);
+            padding: 6rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><line x1="0" y1="50" x2="100" y2="50" stroke="rgba(212,175,55,0.1)" stroke-width="1"/><line x1="50" y1="0" x2="50" y2="100" stroke="rgba(212,175,55,0.1)" stroke-width="1"/><circle cx="50" cy="50" r="3" fill="rgba(212,175,55,0.3)"/></svg>');
+            opacity: 0.4;
+        }
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .breadcrumb {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+        }
+        
+        .breadcrumb li {
+            margin: 0 0.5rem;
+        }
+        
+        .breadcrumb li a {
+            color: var(--accent-gold);
+            text-decoration: none;
+        }
+        
+        .breadcrumb li:after {
+            content: ">";
+            margin-left: 1rem;
+            color: var(--white);
+        }
+        
+        .breadcrumb li:last-child:after {
+            content: "";
+        }
+        
+        /* Services Intro */
+        .services-intro {
+            padding: 5rem 0;
+            background-color: var(--light-gray);
+        }
+        
+        .intro-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            margin-bottom: 2rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            position: relative;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+        
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            width: 70px;
+            height: 3px;
+            background-color: var(--accent-gold);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        /* Main Services */
+        .main-services {
+            padding: 5rem 0;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        
+        .service-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            border-top: 4px solid var(--accent-gold);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .service-header {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .service-icon {
+            background-color: var(--accent-gold);
+            color: var(--primary-blue);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-right: 1rem;
+        }
+        
+        .service-content {
+            padding: 1.5rem;
+        }
+        
+        .service-content h3 {
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+        
+        .service-features {
+            list-style: none;
+            margin-top: 1rem;
+        }
+        
+        .service-features li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--light-gray);
+            position: relative;
+            padding-left: 1.5rem;
+        }
+        
+        .service-features li:before {
+            content: "✓";
+            color: var(--accent-gold);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+        
+        .service-features li:last-child {
+            border-bottom: none;
+        }
+        
+        /* Specialized Services */
+        .specialized-services {
+            padding: 5rem 0;
+            background-color: var(--light-gray);
+        }
+        
+        .specialized-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .specialized-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+        
+        .specialized-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .specialized-icon {
+            background-color: var(--primary-blue);
+            color: var(--accent-gold);
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin: 0 auto 1.5rem;
+        }
+        
+        .specialized-content h3 {
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+        
+        /* Experience Section */
+        .experience {
+            padding: 5rem 0;
+        }
+        
+        .experience-content {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+        
+        .experience-text {
+            flex: 1;
+        }
+        
+        .experience-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .experience-item {
+            background-color: var(--light-gray);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent-gold);
+        }
+        
+        .experience-image {
+            flex: 1;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .experience-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        /* Industries Section */
+        .industries {
+            padding: 5rem 0;
+            background-color: var(--light-gray);
+        }
+        
+        .industries-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+        
+        .industry-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+        
+        .industry-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .industry-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-blue);
+        }
+        
+        .industry-content h3 {
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Process Section */
+        .process {
+            padding: 5rem 0;
+        }
+        
+        .process-steps {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin-top: 3rem;
+        }
+        
+        .process-steps:before {
+            content: "";
+            position: absolute;
+            top: 40px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background-color: var(--accent-gold);
+            z-index: 1;
+        }
+        
+        .process-step {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            flex: 1;
+        }
+        
+        .step-number {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 1.5rem;
+            border: 4px solid var(--accent-gold);
+        }
+        
+        .step-content h3 {
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+        
+        /* CTA Section */
+        .cta {
+            padding: 5rem 0;
+            background: linear-gradient(rgba(26, 54, 93, 0.9), rgba(26, 54, 93, 0.9)), url('cta-bg.jpg') no-repeat center center/cover;
+            color: var(--white);
+            text-align: center;
+        }
+        
+        .cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .cta p {
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            font-size: 1.1rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-gold);
+            color: var(--primary-blue);
+            padding: 0.8rem 2rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #e6c158;
+            transform: translateY(-3px);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-gray);
+            color: var(--white);
+            padding: 3rem 0;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .footer-logo span {
+            color: var(--accent-gold);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .social-link {
+            color: var(--white);
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+        
+        .social-link:hover {
+            color: var(--accent-gold);
+        }
+        
+        .copyright {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 1.5rem;
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.7);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0.5rem;
+            }
+            
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .process-steps {
+                flex-direction: column;
+                gap: 2rem;
+            }
+            
+            .process-steps:before {
+                display: none;
+            }
+            
+            .experience-content {
+                flex-direction: column;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">            <div class="logo"><a><img src="assets/geologo.png" height="80" width="80"></a></div>
+></a>
+            <div class="mobile-menu">☰</div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html" class="active">Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Our Services</h1>
+            <ul class="breadcrumb">
+                <li><a href="index.html">Home</a></li>
+                <li>Services</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Services Intro -->
+    <section class="services-intro">
+        <div class="container">
+            <div class="intro-content">
+                <div class="section-title">
+                    <h2>Comprehensive Surveying Solutions</h2>
+                </div>
+                <p>GeoChart Surveys specializes in the management, coordination and delivery of all types of construction, civil and maintenance works. We undertake a wide variety of building and maintenance work - from small scale, residential scale, to home builds and large commercial or industrial projects.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Services -->
+    <section class="main-services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Core Services</h2>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-icon">🌊</div>
+                        <h3>Hydrographic Surveys</h3>
+                    </div>
+                    <div class="service-content">
+                        <p>Comprehensive water-based surveying services for dams, rivers, and coastal areas.</p>
+                        <ul class="service-features">
+                            <li>Dam Scanning</li>
+                            <li>Aerial Surveys & Inspection</li>
+                            <li>Construction Oversight</li>
+                            <li>Water Resource Management</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-icon">🗺️</div>
+                        <h3>Land Administration</h3>
+                    </div>
+                    <div class="service-content">
+                        <p>Professional land management and administrative services for property development.</p>
+                        <ul class="service-features">
+                            <li>Land Rights</li>
+                            <li>Reality Capture</li>
+                            <li>Sectional Title</li>
+                            <li>Topographical Surveys</li>
+                            <li>Town Planning</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-icon">🏗️</div>
+                        <h3>Engineering Surveys</h3>
+                    </div>
+                    <div class="service-content">
+                        <p>Precise surveying services for engineering and construction projects.</p>
+                        <ul class="service-features">
+                            <li>Road and Civil Engineering Surveys</li>
+                            <li>Mine Surveys</li>
+                            <li>Structural Works</li>
+                            <li>Installations</li>
+                            <li>Bridges & Reticulations</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-icon">🛰️</div>
+                        <h3>Advanced Scanning & Modeling</h3>
+                    </div>
+                    <div class="service-content">
+                        <p>Cutting-edge technology for accurate data capture and modeling.</p>
+                        <ul class="service-features">
+                            <li>3D, SLAM Laser Scanning</li>
+                            <li>Data Modeling</li>
+                            <li>Unmanned Aerial Vehicle (UAV)/Drones</li>
+                            <li>Mobile and Terrestrial Laser Scanning</li>
+                            <li>Volumetric Surveys</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-icon">🏢</div>
+                        <h3>Construction Services</h3>
+                    </div>
+                    <div class="service-content">
+                        <p>Comprehensive construction management and execution services.</p>
+                        <ul class="service-features">
+                            <li>Road Construction</li>
+                            <li>General Construction</li>
+                            <li>Renovations</li>
+                            <li>Maintenance</li>
+                            <li>Civil Works</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-icon">📋</div>
+                        <h3>Cadastral & Legal Surveys</h3>
+                    </div>
+                    <div class="service-content">
+                        <p>Professional surveying for legal and property boundary purposes.</p>
+                        <ul class="service-features">
+                            <li>General Plans (Cadastral)</li>
+                            <li>Servitudes</li>
+                            <li>Consolidations</li>
+                            <li>Subdivisions</li>
+                            <li>SG Servitude / Sub-divisional/ Lease Diagrams</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Specialized Services -->
+    <section class="specialized-services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Specialized Services</h2>
+            </div>
+            <div class="specialized-grid">
+                <div class="specialized-card">
+                    <div class="specialized-icon">📏</div>
+                    <div class="specialized-content">
+                        <h3>Precise Engineering Surveys</h3>
+                        <p>High-accuracy surveys for critical engineering applications</p>
+                    </div>
+                </div>
+                
+                <div class="specialized-card">
+                    <div class="specialized-icon">🚧</div>
+                    <div class="specialized-content">
+                        <h3>Infrastructure Surveys</h3>
+                        <p>Surveys for roads, bridges, and utility installations</p>
+                    </div>
+                </div>
+                
+                <div class="specialized-card">
+                    <div class="specialized-icon">🏭</div>
+                    <div class="specialized-content">
+                        <h3>Industrial Surveys</h3>
+                        <p>Specialized surveys for mining and industrial facilities</p>
+                    </div>
+                </div>
+                
+                <div class="specialized-card">
+                    <div class="specialized-icon">🔍</div>
+                    <div class="specialized-content">
+                        <h3>Utility Detection</h3>
+                        <p>Underground or concrete service detection and mapping</p>
+                    </div>
+                </div>
+                
+                <div class="specialized-card">
+                    <div class="specialized-icon">📊</div>
+                    <div class="specialized-content">
+                        <h3>Data Processing</h3>
+                        <p>Digitizing topography, processing profiles, and GIS updates</p>
+                    </div>
+                </div>
+                
+                <div class="specialized-card">
+                    <div class="specialized-icon">🎓</div>
+                    <div class="specialized-content">
+                        <h3>Scholar Tutoring Program</h3>
+                        <p>Educational initiatives for aspiring survey professionals</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="experience">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Experience & Expertise</h2>
+            </div>
+            <div class="experience-content">
+                <div class="experience-text">
+                    <p>With years of experience in the industry, GeoChart Surveys has developed specialized expertise in various surveying applications. Our team has successfully completed numerous projects across different sectors.</p>
+                    
+                    <div class="experience-list">
+                        <div class="experience-item">
+                            <h4>Volumetric Surveys</h4>
+                            <p>Conducting and monitoring Coal Stockpiles and substation cut and fill foundation volume</p>
+                        </div>
+                        
+                        <div class="experience-item">
+                            <h4>Infrastructure Development</h4>
+                            <p>Substation and Line Route Selection, Survey of Statutory Crossings</p>
+                        </div>
+                        
+                        <div class="experience-item">
+                            <h4>Power Line Projects</h4>
+                            <p>Setting out Bend Towers and line pegs, Cadastral Compilations for Power-line Routes</p>
+                        </div>
+                        
+                        <div class="experience-item">
+                            <h4>Mapping & Documentation</h4>
+                            <p>Create and prepare detailed maps, Creating Option Sketches, Digitizing of topography from Lidar</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="experience-image">
+                    <!-- Placeholder for experience image -->
+                    <div style="background-color: var(--light-blue); height: 500px; display: flex; align-items: center; justify-content: center; color: white;">
+                        Experience & Expertise Image
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Industries Section -->
+    <section class="industries">
+        <div class="container">
+            <div class="section-title">
+                <h2>Industries We Serve</h2>
+            </div>
+            <div class="industries-grid">
+                <div class="industry-card">
+                    <div class="industry-icon">🏘️</div>
+                    <div class="industry-content">
+                        <h3>Residential</h3>
+                        <p>Home builds and residential developments</p>
+                    </div>
+                </div>
+                
+                <div class="industry-card">
+                    <div class="industry-icon">🏢</div>
+                    <div class="industry-content">
+                        <h3>Commercial</h3>
+                        <p>Office buildings and commercial complexes</p>
+                    </div>
+                </div>
+                
+                <div class="industry-card">
+                    <div class="industry-icon">🏭</div>
+                    <div class="industry-content">
+                        <h3>Industrial</h3>
+                        <p>Mining and industrial facilities</p>
+                    </div>
+                </div>
+                
+                <div class="industry-card">
+                    <div class="industry-icon">🛣️</div>
+                    <div class="industry-content">
+                        <h3>Infrastructure</h3>
+                        <p>Roads, bridges, and public works</p>
+                    </div>
+                </div>
+                
+                <div class="industry-card">
+                    <div class="industry-icon">⚡</div>
+                    <div class="industry-content">
+                        <h3>Energy</h3>
+                        <p>Power generation and distribution</p>
+                    </div>
+                </div>
+                
+                <div class="industry-card">
+                    <div class="industry-icon">🏛️</div>
+                    <div class="industry-content">
+                        <h3>Municipal</h3>
+                        <p>Government and municipal projects</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Project Process</h2>
+            </div>
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Consultation</h3>
+                        <p>We begin by understanding your project requirements and objectives</p>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Planning</h3>
+                        <p>Our team develops a comprehensive project plan and methodology</p>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Execution</h3>
+                        <p>We implement the project using appropriate technologies and techniques</p>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Delivery</h3>
+                        <p>We provide accurate data, reports, and documentation for your project</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2>Ready to Start Your Project?</h2>
+            <p>Contact GeoChart Surveys today to discuss your surveying needs. Our team of experts is ready to provide you with professional service and innovative solutions tailored to your specific requirements.</p>
+            <a href="contact.html" class="btn">Get In Touch</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">GEOCHART <span>SURVEYS</span></div>
+                <div class="social-links">
+                    <a href="#" class="social-link">📘</a>
+                    <a href="#" class="social-link">📷</a>
+                    <a href="#" class="social-link">💼</a>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2024 GeoChart Surveys Pty Ltd | Registration: 2024/626218/07 | All Rights Reserved</p>
+                <p>E-Mail: survey@geochart.net / sanexveyaneh@gmail.com | Call: 076 620 1774</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple mobile menu toggle
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            document.querySelector('nav').classList.toggle('active');
+        });
+    </script>
+</body>
+</html>

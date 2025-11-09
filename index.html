@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GeoChart Surveys | Precision Mapping Your Future</title>
+    <link rel="icon" href="assets/geologo.png" type="image/x-icon">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #1e3a8a;
+            --secondary-blue: #3b82f6;
+            --accent-orange: #f97316;
+            --light-blue: #dbeafe;
+            --dark: #0f172a;
+            --light: #f8fafc;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-accent {
+            color: var(--accent-orange);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-orange);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-orange);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+       /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            height: 90vh;
+            background: 
+                        url('https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=1920&q=80') center/cover;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="200" height="200" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="topo" x="0" y="0" width="200" height="200" patternUnits="userSpaceOnUse"><path d="M 20 100 Q 40 80, 60 100 T 100 100 T 140 100 T 180 100" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/><path d="M 20 120 Q 40 100, 60 120 T 100 120 T 140 120 T 180 120" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/><path d="M 20 140 Q 40 120, 60 140 T 100 140 T 140 140 T 180 140" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1"/><circle cx="50" cy="100" r="2" fill="rgba(249,115,22,0.6)"/><circle cx="100" cy="100" r="2" fill="rgba(249,115,22,0.6)"/><circle cx="150" cy="100" r="2" fill="rgba(249,115,22,0.6)"/></pattern></defs><rect width="200" height="200" fill="url(%23topo)"/></svg>');
+            animation: slide 30s linear infinite;
+            opacity: 0.4;
+        }
+
+        @keyframes slide {
+            0% { transform: translateX(0) translateY(0); }
+            100% { transform: translateX(100px) translateY(100px); }
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            color: white;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero .tagline {
+            font-size: 1.5rem;
+            color: var(--light-blue);
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero .subtitle {
+            font-size: 1.2rem;
+            color: white;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--accent-orange);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #ea580c;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(249, 115, 22, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--primary-blue);
+            transform: translateY(-3px);
+        }
+
+        /* About Section */
+        .about {
+            padding: 6rem 2rem;
+            background: var(--light);
+            position: relative;
+        }
+
+        .section-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--accent-orange);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-content h3 {
+            font-size: 2rem;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+
+        .about-content p {
+            font-size: 1.1rem;
+            color: #475569;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-box {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-left: 5px solid var(--accent-orange);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            color: var(--accent-orange);
+            font-weight: bold;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: var(--primary-blue);
+            font-weight: 600;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 6rem 2rem;
+            background: white;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            padding: 2.5rem;
+            border-radius: 20px;
+            color: white;
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            transition: transform 0.5s;
+        }
+
+        .service-card:hover::before {
+            transform: translate(-25%, -25%);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(30, 58, 138, 0.3);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        /* Experience Section */
+        .experience {
+            padding: 6rem 2rem;
+            background: var(--light-blue);
+        }
+
+        .experience-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .category-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            border-top: 4px solid var(--accent-orange);
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .category-card h4 {
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        /* Clients Section */
+        .clients {
+            padding: 6rem 2rem;
+            background: white;
+        }
+
+        .clients-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .client-card {
+            background: var(--light);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            font-weight: 600;
+            color: var(--primary-blue);
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .client-card:hover {
+            border-color: var(--accent-orange);
+            transform: scale(1.05);
+            background: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: white;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .contact-info {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent-orange);
+        }
+
+        .contact-item {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: start;
+            gap: 1rem;
+        }
+
+        .contact-item strong {
+            color: var(--accent-orange);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        footer p {
+            opacity: 0.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero .tagline {
+                font-size: 1.2rem;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <div class="logo"><a><img src="assets/geologo.png" height="80" width="80"></a></div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Precision Mapping Your Future</h1>
+            <p class="tagline">Professional Land Surveying & Civil Engineering Excellence</p>
+            <p class="subtitle">100% Female Black Owned | Youth Empowerment | Superior Service Delivery</p>
+            <div class="cta-buttons">
+                <a href="contact.html" class="btn btn-primary">Get Started</a>
+                <a href="services.html" class="btn btn-secondary">Our Services</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="section-container">
+            <div class="section-header">
+                <h2 class="section-title">About GeoChart Surveys</h2>
+                <p style="font-size: 1.2rem; color: #64748b; margin-top: 2rem;">Where Innovation Meets Precision</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-content">
+                    <h3>Pioneering Excellence in Surveying</h3>
+                    <p>With over 5 years of combined expertise, GeoChart Surveys is a dedicated civil and surveying company bringing unparalleled customer satisfaction to the construction industry.</p>
+                    <p>Led by Ms. N F Mkhwanazi and a first-rate team of qualified Professional Land Surveyors, engineers, and construction specialists, we're building the future of South Africa's infrastructure.</p>
+                    <p>As a 100% Female Black Owned enterprise, we're committed to youth empowerment across Northern Cape, KwaZulu Natal, and Gauteng, providing opportunities and mentorship to previously disadvantaged youth.</p>
+                </div>
+                <div>
+                    <div class="stat-box" style="margin-bottom: 2rem;">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Female Black Owned</div>
+                    </div>
+                    <div class="stat-box" style="margin-bottom: 2rem;">
+                        <div class="stat-number">5+</div>
+                        <div class="stat-label">Years Combined Experience</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">3</div>
+                        <div class="stat-label">Provincial Operations</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <div class="section-container">
+            <div class="section-header">
+                <h2 class="section-title">Our Services</h2>
+                <p style="font-size: 1.2rem; color: #64748b; margin-top: 2rem;">Comprehensive Solutions for Every Project</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">📡</div>
+                    <h3>Advanced Surveying</h3>
+                    <p>Hydrographic, topographical, and mine surveys using cutting-edge technology including drone scanning and 3D laser scanning.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🏗️</div>
+                    <h3>Civil Engineering</h3>
+                    <p>Road construction, bridges, structural works, and comprehensive civil engineering solutions from design to completion.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🗺️</div>
+                    <h3>Land Administration</h3>
+                    <p>Cadastral work, subdivisions, consolidations, servitudes, and land rights management with precision and compliance.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🚁</div>
+                    <h3>Aerial & UAV Services</h3>
+                    <p>Unmanned aerial vehicle surveys, aerial inspections, and reality capture for comprehensive project oversight.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">💧</div>
+                    <h3>Reticulation Systems</h3>
+                    <p>Expert installation and management of water and sewage reticulation systems for residential and commercial projects.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🎓</div>
+                    <h3>Scholar Tutoring</h3>
+                    <p>Community investment through our scholar tutoring program, developing the next generation of engineers and surveyors.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="experience" id="experience">
+        <div class="section-container">
+            <div class="section-header">
+                <h2 class="section-title">Our Expertise</h2>
+                <p style="font-size: 1.2rem; color: #64748b; margin-top: 2rem;">Proven Track Record Across Multiple Sectors</p>
+            </div>
+            <div class="experience-categories">
+                <div class="category-card">
+                    <h4>🌊 Hydrographic Surveys</h4>
+                    <p>Dam scanning and underwater topography</p>
+                </div>
+                <div class="category-card">
+                    <h4>📐 Engineering Surveys</h4>
+                    <p>Precise setting-out and as-built documentation</p>
+                </div>
+                <div class="category-card">
+                    <h4>🏔️ Volumetric Analysis</h4>
+                    <p>Stockpile monitoring and cut/fill calculations</p>
+                </div>
+                <div class="category-card">
+                    <h4>⚡ Power Line Routes</h4>
+                    <p>Substation and line route selection</p>
+                </div>
+                <div class="category-card">
+                    <h4>🎯 3D Modeling</h4>
+                    <p>SLAM laser scanning and data modeling</p>
+                </div>
+                <div class="category-card">
+                    <h4>🗺️ GIS Services</h4>
+                    <p>Data collection, digitizing, and GIS updates</p>
+                </div>
+                <div class="category-card">
+                    <h4>🏘️ Town Planning</h4>
+                    <p>Sectional title and development planning</p>
+                </div>
+                <div class="category-card">
+                    <h4>🔍 Service Detection</h4>
+                    <p>Underground and concrete service location</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="clients">
+        <div class="section-container">
+            <div class="section-header">
+                <h2 class="section-title">Trusted By Industry Leaders</h2>
+                <p style="font-size: 1.2rem; color: #64748b; margin-top: 2rem;">Partnering with Excellence</p>
+            </div>
+            <div class="clients-grid">
+                <div class="client-card">Silver Rock Estate</div>
+                <div class="client-card">Simbithi Estate</div>
+                <div class="client-card">Total Energies</div>
+                <div class="client-card">Mandeni Municipality</div>
+                <div class="client-card">KwaDukuza Municipality</div>
+                <div class="client-card">eThekwini Municipality</div>
+                <div class="client-card">Northam Mine</div>
+                <div class="client-card">SAPPI</div>
+                <div class="client-card">uThukela-uMngeni Water</div>
+                <div class="client-card">Iqe Consulting</div>
+                <div class="client-card">Umlomubombu Civils</div>
+                <div class="client-card">Umnotho Construction</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="section-container">
+            <div class="section-header">
+                <h2 class="section-title" style="color: white;">Get In Touch</h2>
+                <p style="font-size: 1.2rem; color: rgba(255,255,255,0.8); margin-top: 2rem;">Let's Build Something Extraordinary Together</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>📍 Mandeni Office</h3>
+                    <div class="contact-item">
+                        <span>A112, Sundumbili Area<br>KwaZulu Natal, 4490</span>
+                    </div>
+                </div>
+                <div class="contact-info">
+                    <h3>📍 Kuruman Office</h3>
+                    <div class="contact-item">
+                        <span>Wrenchville<br>Northern Cape, 8460</span>
+                    </div>
+                </div>
+                <div class="contact-info">
+                    <h3>📍 Durban Office</h3>
+                    <div class="contact-item">
+                        <span>09 Cedar Road, uMbilo<br>KwaZulu Natal, 4000</span>
+                    </div>
+                </div>
+                <div class="contact-info">
+                    <h3>📞 Contact Details</h3>
+                    <div class="contact-item">
+                        <strong>Phone:</strong> 076 620 1774
+                    </div>
+                    <div class="contact-item">
+                        <strong>Email:</strong> survey@geochart.net
+                    </div>
+                    <div class="contact-item">
+                        <strong>Alt Email:</strong> sanexveyaneh@gmail.com
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 GeoChart Surveys. All rights reserved. | Precision Mapping Your Future</p>
+    </footer>
+</body>
+</html>
